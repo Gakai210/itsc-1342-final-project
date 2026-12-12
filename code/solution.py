@@ -93,13 +93,13 @@ class IncidentInvestigator:
            f"{username}|{event_id}|{secret_key}|{clean_date}|{self.analyst_badge_id}"
         2. Return the lowercase SHA-256 hex digest of that string.
         """
-        # TODO: Implement Stage 4
-        pass
+        combined = f"{username}|{event_id}|{secret_key}|{clean_date}|{self.analyst_badge_id}"
+        return hashlib.sha256(combined.encode("utf-8")).hexdigest()
 
 
 if __name__ == "__main__":
     # Chain of Custody: Replace "000000" with your college CWID before generating your final report!
-    my_badge_id = "000000"
+    my_badge_id = "100671657"
 
     inv = IncidentInvestigator(REPO_BASE_URL, my_badge_id)
     user = inv.stage1_find_user()
