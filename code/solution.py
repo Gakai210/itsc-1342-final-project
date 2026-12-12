@@ -51,8 +51,18 @@ class IncidentInvestigator:
         3. Use datetime.strptime() to find the MOST RECENT session for that user.
         4. Base64-decode that session's encoded token and return the decoded Event ID string.
         """
-        # TODO: Implement Stage 2
-        pass
+        data = self.fetch_file("user_sessions.csv")
+        reader = csv.DictReader(io.StringIO(data))
+        sessions = []
+
+        for row in reader:
+            if row["acct_handle"] == username:
+                sessions.append(row)
+
+        latest = max(sessions, key=lambda row:
+            datetime.strptime(row["login_ts"], "%Y-%m-%d %H:%M:%S"))
+
+        return base64.b64decode(latest["b64_blob"]).decode("utf-8")
 
     def stage3_parse_log(self, event_id):
         """
