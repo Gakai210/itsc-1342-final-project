@@ -73,8 +73,18 @@ class IncidentInvestigator:
         4. Extract the log's timestamp and reformat it to 'YYYY-MM-DD' using datetime.
         5. Return a tuple: (secret_key, clean_date)
         """
-        # TODO: Implement Stage 3
-        pass
+        data = self.fetch_file("auth_server.log")
+
+        for line in data.splitlines():
+            if f"ref={event_id} " in line:
+                secret_key = re.search(r"payload_id=(\S+)", line).group(1)
+                timestamp = line.split("[")[1].split("]")[0]
+                clean_date = datetime.strptime(
+                    timestamp, "%b %d %Y %H:%M:%S"
+                ).strftime("%Y-%m-%d")
+                return (secret_key, clean_date)
+
+        return None
 
     def stage4_generate_flag(self, username, event_id, secret_key, clean_date):
         """
