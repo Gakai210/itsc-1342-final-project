@@ -9,7 +9,7 @@ import hashlib
 from datetime import datetime
 
 # Instructor's public evidence repository (Raw URL)
-REPO_BASE_URL = "https://raw.githubusercontent.com/YOUR_GITHUB_USERNAME/YOUR_DATA_REPO/main/"
+REPO_BASE_URL = "https://raw.githubusercontent.com/profdan-dc/final-project/main/itsc-1342-cc/"
 
 
 class IncidentInvestigator:
