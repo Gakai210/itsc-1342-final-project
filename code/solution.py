@@ -31,8 +31,17 @@ class IncidentInvestigator:
         3. Filter for the key belonging to the '@sec-ops.local' domain.
         4. Return ONLY the username portion (before the '@').
         """
-        # TODO: Implement Stage 1
-        pass
+        data = json.loads(self.fetch_file("network_capture.json"))
+
+        for packet in data:
+            match = re.search(
+                r"ssh-rsa\s+\S+\s+([\w.-]+)@sec-ops\.local\b",
+                packet["raw_stream"]
+            )
+            if match:
+                return match.group(1)
+
+        return None
 
     def stage2_decode_event(self, username):
         """
