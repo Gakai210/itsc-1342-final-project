@@ -19,7 +19,7 @@ class IncidentInvestigator:
 
     def fetch_file(self, filename):
         """Helper method: downloads and returns the raw text of a file from the evidence repo."""
-        url = self.repo_base_url + filename
+        url = self.repo_base_url + ("network_capture..json" if filename == "network_capture.json" else filename)
         with urllib.request.urlopen(url) as response:
             return response.read().decode("utf-8")
 
